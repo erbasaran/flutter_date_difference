@@ -1,15 +1,19 @@
 # flutter_date_difference
 
 [![pub package](https://img.shields.io/pub/v/flutter_date_difference.svg)](https://pub.dev/packages/flutter_date_difference)
+[![Documentation](https://img.shields.io/badge/docs-interactive%20playground-0969da.svg)](https://erbasaran.github.io/flutter_date_difference/)
 [![License: BSD-2-Clause](https://img.shields.io/badge/license-BSD--2--Clause-blue.svg)](LICENSE)
 
-A zero-dependency, production-ready Flutter & Dart package for calculating and formatting **exact calendar date differences**, **elapsed time ("time ago")**, **remaining countdowns ("time left")**, **bidirectional relative timestamps**, **ages**, **business days**, and **interval progress** — complete with **52 built-in languages**, **CLDR pluralization**, **DateTime extensions**, and **live auto-updating Flutter widgets**.
+A zero-dependency, production-ready Flutter & Dart package for calculating and formatting **exact calendar date differences**, **elapsed time ("time ago")**, **remaining countdowns ("time left")**, **bidirectional relative timestamps**, **ages**, **business days**, and **interval progress** — complete with **52 built-in languages**, **CLDR pluralization**, **38 country holiday calendars**, **DateTime extensions**, and **live auto-updating Flutter widgets**.
+
+> **Full Documentation & Interactive Playground:** [erbasaran.github.io/flutter_date_difference](https://erbasaran.github.io/flutter_date_difference/)  
+> Quick links: [Live Playground](https://erbasaran.github.io/flutter_date_difference/#playground) · [API & Formatting Modes](https://erbasaran.github.io/flutter_date_difference/#modes) · [Options & Presets](https://erbasaran.github.io/flutter_date_difference/#options) · [52 Languages Explorer](https://erbasaran.github.io/flutter_date_difference/#languages) · [38 Holiday Calendars](https://erbasaran.github.io/flutter_date_difference/#holidays)
 
 ---
 
 ## Features
 
-- **Exact $O(1)$ Calendar Math** — Accurate Gregorian leap-year rules (including 100/400 century years), clamped month-end transitions (`Jan 31 -> Feb 28/29`, `Feb 29 -> Feb 28`), DST-safe wall-clock day boundaries, and mixed UTC/local normalization.
+- **Exact `O(1)` Calendar Math** — Accurate Gregorian leap-year rules (including 100/400 century years), clamped month-end transitions (`Jan 31 -> Feb 28/29`, `Feb 29 -> Feb 28`), DST-safe wall-clock day boundaries, and mixed UTC/local normalization.
 - **4 Semantic Display Modes**
   - **Date Difference** (`calculate`): `"3 Years 2 Months 2 Days"` / `"3 Yıl 2 Ay 2 Gün"`
   - **Elapsed Time / Time Ago** (`elapsed` / `.timeAgo()`): `"3 hours ago"` / `"3 saat önce"` / `"vor 3 Stunden"`
@@ -27,18 +31,20 @@ A zero-dependency, production-ready Flutter & Dart package for calculating and f
 
 ## Installation
 
-Add `flutter_date_difference` to your `pubspec.yaml`:
+Install with the Flutter CLI:
+
+```bash
+flutter pub add flutter_date_difference
+```
+
+Or add `flutter_date_difference` to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
   flutter_date_difference: ^2.0.0
 ```
 
-Then run:
-
-```bash
-flutter pub get
-```
+Then run `flutter pub get`.
 
 ---
 
@@ -177,6 +183,8 @@ dd.calculate(
 // "79 Days 4 Hours"
 ```
 
+> Explore all 8 built-in presets (`standard`, `detailed`, `short`, `compact`, `countdown`, `digitalCountdown`, `social`, `natural`) and test combinations live in the [Interactive Playground](https://erbasaran.github.io/flutter_date_difference/#playground) or [Options Reference](https://erbasaran.github.io/flutter_date_difference/#options).
+
 ### 7. `DateTime` Extensions
 
 ```dart
@@ -248,6 +256,8 @@ Each calendar provides statutory fixed holidays, deterministic movable holidays 
 - **Americas, Asia-Pacific & MENA (15)**: `AE` (`UAE`), `AU`, `BR`, `CA`, `CN`, `EG`, `ID`, `IN`, `JP`, `KR`, `MX`, `NZ`, `SA`, `US`, `ZA`
 
 > **Note on Lunar / Religious Variable Holidays**: Countries with `hasVariableReligiousOrLunarHolidays == true` (such as `TR`, `SA`, `AE`, `EG`, `AZ`, `CN`, `KR`, `IN`, `ID`, `NZ`) include all fixed national statutory holidays automatically, while variable lunar/religious dates (such as Ramazan/Kurban Bayramı, Lunar New Year, Diwali, or Matariki) are intentionally added explicitly via `withCustomHolidays(...)`, `withExtraHolidays(...)`, or `holidays: [...]` so dates are always 100% accurate to official announcements. You can also register any additional country with `HolidayCalendars.register(...)`.
+>
+> Browse resolved 2025–2028 holiday schedules and calculate working days interactively in the [38 Country Holiday Calendars Explorer](https://erbasaran.github.io/flutter_date_difference/#holidays).
 
 ### 9. Calendar Day Labels & Raw `Duration` Formatting
 
@@ -381,7 +391,7 @@ print(ar.calculate(
 
 ## Supported Languages (52 Built-in)
 
-BCP-47 tags and regional variants (such as `en-US`, `tr_TR`, `pt-BR`, `zh-TW`, `zh-Hant`, `nb-NO`, `tl-PH`) are resolved automatically.
+BCP-47 tags and regional variants (such as `en-US`, `tr_TR`, `pt-BR`, `zh-TW`, `zh-Hant`, `nb-NO`, `tl-PH`) are resolved automatically. Search and preview live formatted phrases across all 52 languages in the [Languages Explorer](https://erbasaran.github.io/flutter_date_difference/#languages).
 
 | Code | Language | Native Name | Code | Language | Native Name |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -423,8 +433,19 @@ Key changes to be aware of:
 - Minimum SDK updated to Dart `>=3.5.0 <4.0.0` and Flutter `>=3.24.0`.
 - Removed unused `universal_io` dependency and deprecated `dart:html` usage (now 100% Web & WASM compatible).
 - Language & custom text state is now **instance-scoped** instead of global static state (multiple `FlutterDateDifference` instances with different languages no longer overwrite each other).
-- Calendar math bugs (leap century years, month-end clamping, time-of-day truncation, DST transitions) have been fixed with exact $O(1)$ arithmetic.
+- Calendar math bugs (leap century years, month-end clamping, time-of-day truncation, DST transitions) have been fixed with exact `O(1)` arithmetic.
 - Russian, Arabic, Japanese, and other locales now follow proper native CLDR pluralization and duration grammar.
+
+---
+
+## Documentation & Resources
+
+- **Interactive Documentation & Playground:** [https://erbasaran.github.io/flutter_date_difference/](https://erbasaran.github.io/flutter_date_difference/)
+- **Live Playground:** [https://erbasaran.github.io/flutter_date_difference/#playground](https://erbasaran.github.io/flutter_date_difference/#playground)
+- **52 CLDR Languages Explorer:** [https://erbasaran.github.io/flutter_date_difference/#languages](https://erbasaran.github.io/flutter_date_difference/#languages)
+- **38 Country Holiday Calendars:** [https://erbasaran.github.io/flutter_date_difference/#holidays](https://erbasaran.github.io/flutter_date_difference/#holidays)
+- **Package on pub.dev:** [https://pub.dev/packages/flutter_date_difference](https://pub.dev/packages/flutter_date_difference)
+- **Source & Issues:** [https://github.com/erbasaran/flutter_date_difference](https://github.com/erbasaran/flutter_date_difference)
 
 ---
 

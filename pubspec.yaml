@@ -4,7 +4,7 @@ description: >-
   and business days calculator with 52 built-in languages, CLDR pluralization,
   and live Flutter widgets.
 version: 2.0.0
-homepage: https://erbasaran.com
+homepage: https://erbasaran.github.io/flutter_date_difference/
 repository: https://github.com/erbasaran/flutter_date_difference
 issue_tracker: https://github.com/erbasaran/flutter_date_difference/issues
 documentation: https://erbasaran.github.io/flutter_date_difference/

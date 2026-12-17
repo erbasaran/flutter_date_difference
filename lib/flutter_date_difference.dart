@@ -1,93 +1,53 @@
-library flutter_date_difference;
+/// Accurate calendar date difference, elapsed time ("time ago"), remaining
+/// countdown ("time left"), relative timestamps, calendar day labels, raw
+/// duration formatting, reactive streams, age, business days with 38 built-in
+/// country holiday calendars, and live Flutter widgets with 52+ CLDR-localized
+/// languages.
+library;
 
-import 'locale_providers/mobile_locale.dart' if (dart.library.html) 'web_locale.dart' as locale;
-import 'flutter_date_difference_helper.dart';
-
-///[FlutterDateDifference] IS a Main Class
-class FlutterDateDifference {
-  ///[FlutterDateDifference] constructor
-  FlutterDateDifference({String? language}) {
-    FlutterDateDifferenceHelper.setLanguage(language ?? locale.getLocale());
-  }
-
-  ///Set language
-  void setLanguage({required String language}) {
-    FlutterDateDifferenceHelper.setLanguage(language);
-  }
-
-  ///Set texts
-  void setTexts(
-      {String? now,
-      String? year,
-      String? yearPlural,
-      String? month,
-      String? monthPlural,
-      String? day,
-      String? dayPlural,
-      String? hour,
-      String? hourPlural,
-      String? minute,
-      String? minutePlural}) {
-    FlutterDateDifferenceHelper.setTexts(
-        now: now,
-        year: year,
-        yearPlural: yearPlural,
-        month: month,
-        monthPlural: monthPlural,
-        day: day,
-        dayPlural: dayPlural,
-        hour: hour,
-        hourPlural: hourPlural,
-        minute: minute,
-        minutePlural: minutePlural);
-  }
-
-  ///[String] method [calculate]
-  ///takes date1 and date2
-  ///and return [String] value Date Difference
-  String calculate(DateTime date1, DateTime date2) {
-    var oldDate = date1.isBefore(date2) ? date1 : date2;
-    var newDate = date1.isAfter(date2) ? date1 : date2;
-    newDate = newDate.add(const Duration(seconds: 1));
-    var diff = date2.difference(date1).abs();
-
-    int yearCount = 0, monthCount = 0, dayCount = 0, hourCount = 0, minuteCount = 0;
-
-    if (diff.inDays < 28) {
-      dayCount = diff.inDays;
-      hourCount = diff.inHours % 24;
-      minuteCount = diff.inMinutes % 60;
-    } else {
-      while (true) {
-        if (DateTime(oldDate.year + 1, oldDate.month, oldDate.day).isBefore(newDate)) {
-          oldDate = DateTime(oldDate.year + 1, oldDate.month, oldDate.day);
-          yearCount++;
-        } else if ((oldDate.month == 12
-                ? DateTime(oldDate.year + 1, 1, oldDate.day)
-                : DateTime(oldDate.year, oldDate.month + 1, oldDate.day))
-            .isBefore(newDate)) {
-          oldDate =
-              oldDate.month == 12 ? DateTime(oldDate.year + 1, 1, oldDate.day) : DateTime(oldDate.year, oldDate.month + 1, oldDate.day);
-          monthCount++;
-        } else {
-          if (FlutterDateDifferenceHelper.getDayCountInMonth(oldDate.year, oldDate.month) < oldDate.day + 1) {
-            if ((oldDate.month + monthCount == 12 ? DateTime(oldDate.year + 1, 1, 1) : DateTime(oldDate.year, oldDate.month + 1, 1))
-                .isBefore(newDate)) {
-              oldDate = oldDate.month + monthCount == 12 ? DateTime(oldDate.year + 1, 1, 1) : DateTime(oldDate.year, oldDate.month + 1, 1);
-              dayCount++;
-            } else {
-              break;
-            }
-          } else if (DateTime(oldDate.year, oldDate.month, oldDate.day + 1).isBefore(newDate)) {
-            oldDate = DateTime(oldDate.year, oldDate.month, oldDate.day + 1);
-            dayCount++;
-          } else {
-            break;
-          }
-        }
-      }
-    }
-
-    return FlutterDateDifferenceHelper.countsToString(yearCount, monthCount, dayCount, hourCount, minuteCount);
-  }
-}
+export 'src/calculator/date_difference_calculator.dart'
+    show DateDifferenceCalculator;
+export 'src/extensions/date_difference_extension.dart'
+    show DateDifferenceFormattingExtension;
+export 'src/extensions/date_time_extension.dart'
+    show FlutterDateDifferenceExtension;
+export 'src/extensions/duration_extension.dart'
+    show FlutterDurationDifferenceExtension;
+export 'src/flutter_date_difference_base.dart' show FlutterDateDifference;
+export 'src/holidays/holiday_calculator.dart' show HolidayCalculator;
+export 'src/holidays/holiday_calendar.dart' show HolidayCalendar;
+export 'src/holidays/holiday_calendars.dart' show HolidayCalendars;
+export 'src/holidays/holiday_models.dart'
+    show
+        AstronomicalEquinoxHolidayRule,
+        EasterCalendar,
+        EasterOffsetHolidayRule,
+        EquinoxSeason,
+        FixedHolidayRule,
+        HolidayRule,
+        NthWeekdayHolidayRule,
+        ObservedRule,
+        PublicHoliday,
+        WeekdayBeforeDateHolidayRule,
+        WeekdayOnOrAfterHolidayRule;
+export 'src/localization/date_difference_locale.dart'
+    show DateDifferenceLocale, UnitLabels;
+export 'src/localization/numeral_formatter.dart'
+    show NumeralFormatter, NumeralSystem;
+export 'src/localization/plural_rules.dart'
+    show PluralCategory, PluralResolver, PluralRules;
+export 'src/models/date_difference.dart' show DateDifference;
+export 'src/models/date_difference_enums.dart'
+    show
+        DateDifferenceCasing,
+        DateDifferenceDirection,
+        DateDifferenceMode,
+        DateDifferenceStyle,
+        DateDifferenceUnit;
+export 'src/models/date_difference_options.dart'
+    show DateDifferenceFormatOptions;
+export 'src/streams/date_difference_stream.dart' show DateDifferenceStream;
+export 'src/widgets/date_difference_builder.dart'
+    show DateDifferenceBuilder, DateDifferenceWidgetBuilder;
+export 'src/widgets/date_difference_scope.dart' show FlutterDateDifferenceScope;
+export 'src/widgets/date_difference_text.dart' show DateDifferenceText;

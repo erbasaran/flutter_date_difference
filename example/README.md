@@ -1,16 +1,16 @@
-# example
+# flutter_date_difference Example
 
-A new Flutter project.
+Interactive Material 3 showcase application demonstrating:
 
-## Getting Started
+- Switching live across all **52 built-in languages** via `FlutterDateDifferenceScope`
+- Comparing formatting styles (`full`, `short`, `compact`, `digital`) and options (`includeWeeks`, `includeTime`, `includeSeconds`, `useConjunction`, `useRelativeDayNames`)
+- Date differences, ISO-8601 durations, business days, and interval progress
+- Live auto-updating elapsed times (`DateDifferenceText.elapsed`) and countdowns (`DateDifferenceText.remaining`)
+- Calendar day labels (`Today`, `Yesterday`, `Tomorrow`), raw `Duration` formatting, age, and next anniversary calculations
 
-This project is a starting point for a Flutter application.
+## Running
 
-A few resources to get you started if this is your first Flutter project:
-
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+```bash
+flutter pub get
+flutter run
+```

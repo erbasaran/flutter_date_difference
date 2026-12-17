@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>flutter_date_difference — Documentation &amp; API Reference</title>
+  <meta
+    name="description"
+    content="Documentation and interactive API reference for flutter_date_difference v2.0.0 — exact O(1) calendar date math, 52 CLDR languages, 38 country holiday calendars, reactive streams, and Flutter widgets."
+  />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('fdd-theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (_) {}
+    })();
+  </script>
+</head>
+<body>
+  <!-- ==================== Top Header ==================== -->
+  <header class="topbar">
+    <div class="topbar__inner">
+      <div class="topbar__left">
+        <button id="menuBtn" class="icon-btn menu-btn" type="button" aria-label="Open navigation" aria-expanded="false">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+        </button>
+        <a href="#overview" class="brand">
+          <img src="favicon.svg" alt="" width="24" height="24" />
+          <span>flutter_date_difference</span>
+          <span class="brand__version">2.0.0</span>
+        </a>
+      </div>
+
+      <div class="topbar__right">
+        <button id="cmdOpenBtn" class="cmd-trigger" type="button" aria-label="Search documentation">
+          <span class="cmd-trigger__left">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+            </svg>
+            <span class="cmd-trigger__text">Search API, locales, countries...</span>
+          </span>
+          <span class="kbd">Ctrl K</span>
+        </button>
+
+        <a class="top-link hide-xs" href="https://pub.dev/packages/flutter_date_difference" target="_blank" rel="noopener noreferrer">pub.dev</a>
+        <a class="top-link hide-xs" href="https://github.com/erbasaran/flutter_date_difference" target="_blank" rel="noopener noreferrer">GitHub</a>
+
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle color theme" title="Switch light / dark theme">
+          <svg id="iconMoon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+          <svg id="iconSun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+  <!-- ==================== Docs Shell ==================== -->
+  <div class="docs-shell">
+    <aside id="sidebar" class="sidebar" aria-label="Documentation sections">
+      <div class="sidebar__group">
+        <div class="sidebar__heading">Getting Started</div>
+        <ul class="sidebar__list">
+          <li><a class="sidebar__link active" href="#overview">Overview &amp; Install</a></li>
+          <li><a class="sidebar__link" href="#playground">Interactive Playground</a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar__group">
+        <div class="sidebar__heading">API &amp; Usage</div>
+        <ul class="sidebar__list">
+          <li><a class="sidebar__link" href="#modes">Formatting Modes</a></li>
+          <li><a class="sidebar__link" href="#options">Options &amp; Presets</a></li>
+          <li><a class="sidebar__link" href="#utilities">Model &amp; Extensions</a></li>
+          <li><a class="sidebar__link" href="#holidays-api">Business Days &amp; Holidays</a></li>
+          <li><a class="sidebar__link" href="#widgets">Streams &amp; Widgets</a></li>
+          <li><a class="sidebar__link" href="#customization">Customization</a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar__group">
+        <div class="sidebar__heading">Reference</div>
+        <ul class="sidebar__list">
+          <li><a class="sidebar__link" href="#languages">Supported Languages <span class="sidebar__badge">52</span></a></li>
+          <li><a class="sidebar__link" href="#holidays">Holiday Calendars <span class="sidebar__badge">38</span></a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <main class="content">
+      <!-- ==================== 1. Overview & Install ==================== -->
+      <section id="overview" class="doc-section">
+        <h1 class="page-title">flutter_date_difference</h1>
+        <p class="page-lead">
+          Zero-dependency Flutter &amp; Dart package for exact O(1) calendar date differences, elapsed time,
+          countdowns, relative timestamps, business days, and live widgets across 52 CLDR languages and 38 national holiday calendars.
+        </p>
+
+        <div class="facts-bar">
+          <span><strong>Zero</strong> external dependencies</span>
+          <span><strong>Dart</strong> &gt;=3.5.0 · <strong>Flutter</strong> &gt;=3.24.0</span>
+          <span><strong>Platforms</strong> Android, iOS, Web (JS &amp; WASM), macOS, Windows, Linux</span>
+          <span><strong>License</strong> BSD-2-Clause</span>
+        </div>
+
+        <div class="install-row">
+          <div class="install-box">
+            <code>flutter pub add flutter_date_difference</code>
+            <button class="copy-btn" type="button" data-copy="flutter pub add flutter_date_difference">Copy</button>
+          </div>
+          <a class="btn btn--primary" href="#playground">Open Playground</a>
+          <a class="btn" href="https://pub.dev/packages/flutter_date_difference" target="_blank" rel="noopener noreferrer">pub.dev ↗</a>
+        </div>
+
+        <div class="code-block">
+          <div class="code-block__head">
+            <span class="mono">quick_start.dart</span>
+            <button class="copy-btn" type="button" data-copy-target="codeQuickStart">Copy</button>
+          </div>
+          <pre><code id="codeQuickStart" data-lang="dart">import 'package:flutter_date_difference/flutter_date_difference.dart';
+
+final en = FlutterDateDifference(language: 'en');
+final tr = FlutterDateDifference(language: 'tr');
+
+// Date difference &amp; natural prose
+en.calculate(DateTime(2023, 1, 1), DateTime(2026, 5, 28));
+// -&gt; "3 Years 4 Months 27 Days"
+
+tr.calculate(DateTime(2023, 1, 1), DateTime(2026, 5, 28), options: DateDifferenceFormatOptions.natural);
+// -&gt; "3 Yıl, 4 Ay ve 27 Gün"
+
+// Elapsed, countdown, and bidirectional relative
+tr.elapsed(DateTime.now().subtract(const Duration(hours: 3)));            // -&gt; "3 saat önce"
+en.remaining(DateTime.now().add(const Duration(days: 2, hours: 5)));      // -&gt; "2 days left"
+en.relative(DateTime.now().add(const Duration(days: 4)));                 // -&gt; "in 4 days"
+
+// Country-aware business days (38 built-in calendars)
+tr.businessDays(DateTime(2026, 4, 1), DateTime(2026, 4, 30), country: 'TR', inclusive: true);</code></pre>
+        </div>
+      </section>
+
+      <!-- ==================== 2. Interactive Playground ==================== -->
+      <section id="playground" class="doc-section">
+        <h2 class="h2">Interactive Playground</h2>
+        <p class="section-intro">
+          Try any formatting mode, option, and locale live. Output and Dart code update immediately using the exact package engine.
+        </p>
+
+        <div class="panel">
+          <div class="panel__body">
+            <div class="tabs" id="pgModeTabs" role="tablist" aria-label="Display mode">
+              <button type="button" class="tab active" data-pg-mode="difference">calculate</button>
+              <button type="button" class="tab" data-pg-mode="elapsed">elapsed</button>
+              <button type="button" class="tab" data-pg-mode="remaining">remaining</button>
+              <button type="button" class="tab" data-pg-mode="relative">relative</button>
+            </div>
+
+            <div class="pg-grid">
+              <!-- Controls -->
+              <div class="form-stack">
+                <div class="field">
+                  <label class="field__label" for="pgLang">Language (52 built-in)</label>
+                  <select id="pgLang" class="select"></select>
+                </div>
+
+                <div id="pgDateGroup" class="form-stack">
+                  <div class="form-row">
+                    <div class="field">
+                      <label class="field__label" for="pgStart">Start DateTime</label>
+                      <input id="pgStart" type="datetime-local" step="1" class="input" />
+                    </div>
+                    <div class="field">
+                      <label class="field__label" for="pgEnd">End DateTime</label>
+                      <input id="pgEnd" type="datetime-local" step="1" class="input" />
+                    </div>
+                  </div>
+                  <div class="preset-row" id="pgDatePresets">
+                    <button type="button" class="pill-btn active" data-preset="span">3y 4m 27d</button>
+                    <button type="button" class="pill-btn" data-preset="clamp">Jan 31 → Feb 28</button>
+                    <button type="button" class="pill-btn" data-preset="leap">Feb 29 → Feb 28</button>
+                    <button type="button" class="pill-btn" data-preset="twoDays">2 Days</button>
+                    <button type="button" class="pill-btn" data-preset="subDay">4h 35m 18s</button>
+                  </div>
+                </div>
+
+                <div id="pgOffsetGroup" class="field" style="display:none;">
+                  <span class="field__label">Target Offset</span>
+                  <div class="preset-row" id="pgOffsetPresets"></div>
+                </div>
+
+                <div class="field">
+                  <span class="field__label">DateDifferenceStyle</span>
+                  <div class="seg-group" id="pgStyleGroup">
+                    <button type="button" class="seg-btn active" data-pg-style="full">full</button>
+                    <button type="button" class="seg-btn" data-pg-style="short">short</button>
+                    <button type="button" class="seg-btn" data-pg-style="compact">compact</button>
+                    <button type="button" class="seg-btn" data-pg-style="digital">digital</button>
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <div class="field">
+                    <label class="field__label" for="pgMaxUnits">maxUnits</label>
+                    <select id="pgMaxUnits" class="select">
+                      <option value="">null (all)</option>
+                      <option value="1">1</option>
+                      <option value="2">2</option>
+                      <option value="3">3</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label class="field__label" for="pgCasing">casing</label>
+                    <select id="pgCasing" class="select">
+                      <option value="localeDefault">localeDefault</option>
+                      <option value="lower">lower</option>
+                      <option value="sentence">sentence</option>
+                      <option value="title">title</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="check-row" id="pgCheckboxes">
+                  <label class="check-label"><input type="checkbox" data-pg-opt="includeWeeks" /> includeWeeks</label>
+                  <label class="check-label"><input type="checkbox" data-pg-opt="includeTime" /> includeTime</label>
+                  <label class="check-label"><input type="checkbox" data-pg-opt="includeSeconds" /> includeSeconds</label>
+                  <label class="check-label"><input type="checkbox" data-pg-opt="useConjunction" /> useConjunction</label>
+                  <label class="check-label"><input type="checkbox" data-pg-opt="useRelativeDayNames" checked /> useRelativeDayNames</label>
+                  <label class="check-label"><input type="checkbox" data-pg-opt="round" /> round</label>
+                  <label class="check-label"><input type="checkbox" data-pg-opt="westernDigits" /> Western digits</label>
+                </div>
+              </div>
+
+              <!-- Output & Generated Code -->
+              <div class="form-stack">
+                <div class="output-box">
+                  <div class="output-box__label">
+                    <span id="pgModeLabel">Result</span>
+                    <span id="pgLocaleInfo" class="mono">en · oneOther</span>
+                  </div>
+                  <div id="pgResult" class="output-box__result tabular">—</div>
+                  <div id="pgCalDayNote" style="margin-top:6px; font-size:0.82rem; color:var(--text-muted); display:none;"></div>
+                  <div class="output-box__meta tabular">
+                    <span>ISO: <strong id="pgIso">PT0S</strong></span>
+                    <span>totalDays: <strong id="pgTotalDays">0</strong></span>
+                    <span>direction: <strong id="pgDirection">future</strong></span>
+                  </div>
+                </div>
+
+                <div class="code-block" style="margin:0;">
+                  <div class="code-block__head">
+                    <span class="mono">dart</span>
+                    <button id="pgCopyBtn" class="copy-btn" type="button">Copy</button>
+                  </div>
+                  <pre><code id="pgCode"></code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 3. Formatting Modes ==================== -->
+      <section id="modes" class="doc-section">
+        <h2 class="h2">Formatting Modes</h2>
+        <p class="section-intro">
+          Every <code>FlutterDateDifference</code> instance is isolated (no shared mutable global state) and supports six core formatting entry points.
+        </p>
+
+        <div class="table-wrap">
+          <table class="doc-table">
+            <thead>
+              <tr>
+                <th>Method</th>
+                <th>Purpose</th>
+                <th>Example Output (<code>en</code> / <code>tr</code>)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>calculate(a, b)</code></td>
+                <td>Order-independent unsigned calendar difference</td>
+                <td><code>"2 Years 3 Months"</code> / <code>"2 Yıl 3 Ay"</code></td>
+              </tr>
+              <tr>
+                <td><code>elapsed(date)</code></td>
+                <td>Time passed since a past timestamp</td>
+                <td><code>"3 hours ago"</code> / <code>"3 saat önce"</code></td>
+              </tr>
+              <tr>
+                <td><code>remaining(target)</code></td>
+                <td>Time left until a deadline (returns <code>expiredText</code> when past)</td>
+                <td><code>"2 days left"</code> / <code>"2 gün kaldı"</code></td>
+              </tr>
+              <tr>
+                <td><code>relative(date)</code></td>
+                <td>Bidirectional past, present, or future phrasing</td>
+                <td><code>"in 4 days"</code> / <code>"4 gün sonra"</code></td>
+              </tr>
+              <tr>
+                <td><code>calendarDay(date)</code></td>
+                <td>Date-only comparison ignoring time-of-day (chat headers, due dates)</td>
+                <td><code>"Yesterday"</code> / <code>"Dün"</code> · <code>"Bugün"</code> · <code>"Yarın"</code></td>
+              </tr>
+              <tr>
+                <td><code>formatDuration(d)</code></td>
+                <td>Format a raw Dart <code>Duration</code> directly</td>
+                <td><code>"2 Hours 35 Minutes"</code> / <code>"2 Saat 35 Dakika"</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="tabs" data-code-tabs="modes">
+          <button type="button" class="tab active" data-tab="elapsed">Elapsed &amp; Social</button>
+          <button type="button" class="tab" data-tab="remaining">Countdown &amp; Digital</button>
+          <button type="button" class="tab" data-tab="calendar">CalendarDay &amp; Duration</button>
+        </div>
+
+        <div data-tab-panel="modes:elapsed">
+          <div class="code-block">
+            <div class="code-block__head">
+              <span class="mono">elapsed_example.dart</span>
+              <button class="copy-btn" type="button" data-copy-target="codeElapsed">Copy</button>
+            </div>
+            <pre><code id="codeElapsed" data-lang="dart">final de = FlutterDateDifference(language: 'de');
+final ar = FlutterDateDifference(language: 'ar');
+final tr = FlutterDateDifference(language: 'tr');
+
+final twoDaysAgo = DateTime.now().subtract(const Duration(days: 2));
+final yesterday = DateTime.now().subtract(const Duration(days: 1));
+
+de.elapsed(twoDaysAgo);                                       // "vor 2 Tagen" (German dative)
+ar.elapsed(twoDaysAgo);                                       // "منذ يومين" (Arabic genitive dual)
+tr.elapsed(yesterday, options: DateDifferenceFormatOptions.social); // "Dün"</code></pre>
+          </div>
+        </div>
+
+        <div data-tab-panel="modes:remaining" style="display:none;">
+          <div class="code-block">
+            <div class="code-block__head">
+              <span class="mono">countdown_example.dart</span>
+              <button class="copy-btn" type="button" data-copy-target="codeRemaining">Copy</button>
+            </div>
+            <pre><code id="codeRemaining" data-lang="dart">final deadline = DateTime.now().add(const Duration(days: 2, hours: 5, minutes: 30, seconds: 15));
+final tr = FlutterDateDifference(language: 'tr');
+final en = FlutterDateDifference(language: 'en');
+
+tr.remaining(deadline, options: DateDifferenceFormatOptions.countdown);
+// "2 gün 5 saat 30 dakika 15 saniye kaldı"
+
+en.remaining(deadline, options: DateDifferenceFormatOptions.digitalCountdown);
+// "2d 05:30:15"
+
+final past = DateTime.now().subtract(const Duration(minutes: 5));
+tr.remaining(past, expiredText: 'Kampanya bitti'); // "Kampanya bitti"</code></pre>
+          </div>
+        </div>
+
+        <div data-tab-panel="modes:calendar" style="display:none;">
+          <div class="code-block">
+            <div class="code-block__head">
+              <span class="mono">calendar_day_and_duration.dart</span>
+              <button class="copy-btn" type="button" data-copy-target="codeCalDay">Copy</button>
+            </div>
+            <pre><code id="codeCalDay" data-lang="dart">final tr = FlutterDateDifference(language: 'tr');
+
+// Date-only comparison (ignores clock time)
+tr.calendarDay(DateTime.now());                                 // "Bugün"
+tr.calendarDay(DateTime.now().subtract(const Duration(days: 1))); // "Dün"
+tr.calendarDay(DateTime.now().add(const Duration(days: 1)));      // "Yarın"
+
+// Raw Duration extensions
+const Duration(hours: 2, minutes: 35).formattedDifference(language: 'tr'); // "2 Saat 35 Dakika"
+const Duration(minutes: 4, seconds: 9).toDigitalCountdown();               // "00:04:09"</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 4. Options & Presets ==================== -->
+      <section id="options" class="doc-section">
+        <h2 class="h2">Options &amp; Presets</h2>
+        <p class="section-intro">
+          Use built-in <code>DateDifferenceFormatOptions</code> presets or compose your own immutable configuration.
+        </p>
+
+        <h3 class="h3">Built-in Presets</h3>
+        <div class="table-wrap">
+          <table class="doc-table">
+            <thead>
+              <tr>
+                <th>Preset</th>
+                <th>Behavior</th>
+                <th>Sample Output</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>.standard</code></td><td>Full words, Y/M/D for &ge;1 day, H/M for sub-day</td><td><code>2 Years 3 Months 5 Days</code></td></tr>
+              <tr><td><code>.detailed</code></td><td><code>includeTime: true</code>, <code>includeSeconds: true</code></td><td><code>2 Days 4 Hours 12 Minutes 8 Seconds</code></td></tr>
+              <tr><td><code>.short</code></td><td><code>DateDifferenceStyle.short</code> abbreviated words</td><td><code>2 yrs 3 mos 5 days</code></td></tr>
+              <tr><td><code>.compact</code></td><td><code>DateDifferenceStyle.compact</code> minimal symbols</td><td><code>2y 3mo 5d</code></td></tr>
+              <tr><td><code>.countdown</code></td><td>Full countdown including hours, minutes, seconds</td><td><code>2 days 5 hours 30 minutes 15 seconds left</code></td></tr>
+              <tr><td><code>.digitalCountdown</code></td><td><code>DateDifferenceStyle.digital</code> clock layout</td><td><code>2d 05:30:15</code></td></tr>
+              <tr><td><code>.social</code></td><td><code>maxUnits: 1</code>, <code>round: true</code>, <code>useRelativeDayNames: true</code></td><td><code>Yesterday</code> / <code>3 hours ago</code></td></tr>
+              <tr><td><code>.natural</code></td><td><code>useConjunction: true</code> localized commas &amp; conjunction</td><td><code>1 Year, 2 Months and 3 Days</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="h3">Custom Unit Roll-Up &amp; Key Fields</h3>
+        <div class="code-block">
+          <div class="code-block__head">
+            <span class="mono">custom_options.dart</span>
+            <button class="copy-btn" type="button" data-copy-target="codeOptions">Copy</button>
+          </div>
+          <pre><code id="codeOptions" data-lang="dart">final dd = FlutterDateDifference(language: 'en');
+final start = DateTime(2024, 1, 1, 10, 0);
+final end = DateTime(2024, 3, 20, 14, 35);
+
+// Include weeks
+dd.calculate(start, end, options: const DateDifferenceFormatOptions(includeWeeks: true));
+// -&gt; "2 Months 2 Weeks 5 Days"
+
+// Roll up into explicit units only (total days + hours)
+dd.calculate(
+  start,
+  end,
+  options: const DateDifferenceFormatOptions(
+    units: {DateDifferenceUnit.day, DateDifferenceUnit.hour},
+  ),
+);
+// -&gt; "79 Days 4 Hours"</code></pre>
+        </div>
+      </section>
+
+      <!-- ==================== 5. Structured Model & Extensions ==================== -->
+      <section id="utilities" class="doc-section">
+        <h2 class="h2">Structured Model, Extensions &amp; Utilities</h2>
+        <p class="section-intro">
+          Access exact calendar fields programmatically with <code>DateDifference</code> or call zero-overhead methods directly on <code>DateTime</code> and <code>Duration</code>.
+        </p>
+
+        <div class="code-block">
+          <div class="code-block__head">
+            <span class="mono">model_and_extensions.dart</span>
+            <button class="copy-btn" type="button" data-copy-target="codeModel">Copy</button>
+          </div>
+          <pre><code id="codeModel" data-lang="dart">// Structured Comparable breakdown
+final diff = FlutterDateDifference.between(
+  DateTime(2024, 1, 31, 10, 0),
+  DateTime(2025, 3, 15, 14, 30, 45),
+);
+diff.years;               // 1
+diff.months;              // 1
+diff.days;                // 15
+diff.totalDays;           // 409
+diff.isFuture;            // true
+diff.toIso8601Duration(); // "P1Y1M15DT4H30M45S"
+
+// DateTime extensions
+DateTime.now().subtract(const Duration(minutes: 42)).timeAgo(language: 'tr'); // "42 dakika önce"
+DateTime.now().add(const Duration(days: 3)).timeRemaining(language: 'en');    // "3 days left"
+DateTime(1995, 6, 15).ageInYears();                                           // exact completed years
+DateTime(1995, 6, 15).nextAnniversary();                                      // handles Feb 29 leap birthdays
+
+// Interval progress (0.0 .. 1.0) for subscription or countdown bars
+final ratio = FlutterDateDifference().progress(DateTime(2026, 1, 1), DateTime(2026, 12, 31));</code></pre>
+        </div>
+      </section>
+
+      <!-- ==================== 6. Business Days & Holidays API ==================== -->
+      <section id="holidays-api" class="doc-section">
+        <h2 class="h2">Business Days &amp; Holiday Calendars API</h2>
+        <p class="section-intro">
+          Pass <code>country:</code> directly to working-day methods or compose a reusable <code>HolidayCalendar</code> with custom lunar, religious, or company holidays.
+        </p>
+
+        <div class="code-block">
+          <div class="code-block__head">
+            <span class="mono">business_days.dart</span>
+            <button class="copy-btn" type="button" data-copy-target="codeHolidays">Copy</button>
+          </div>
+          <pre><code id="codeHolidays" data-lang="dart">final dd = FlutterDateDifference(language: 'tr');
+
+// One-liner working days with Turkey's fixed holidays + manual lunar days
+final workingDays = dd.businessDays(
+  DateTime(2026, 3, 1),
+  DateTime(2026, 4, 30),
+  country: 'TR',
+  holidays: [DateTime(2026, 3, 20), DateTime(2026, 3, 21), DateTime(2026, 3, 22)],
+  inclusive: true,
+);
+
+// Compose &amp; reuse a custom calendar
+final tr2026 = HolidayCalendars.of('TR')!.withCustomHolidays([
+  PublicHoliday(
+    date: DateTime(2026, 3, 20),
+    name: 'Eid al-Fitr Day 1',
+    localName: 'Ramazan Bayramı 1. Gün',
+  ),
+]);
+
+tr2026.isHoliday(DateTime(2026, 4, 23));            // true
+tr2026.holidayOn(DateTime(2026, 4, 23))?.localName; // "Ulusal Egemenlik ve Çocuk Bayramı"
+tr2026.addBusinessDays(DateTime(2026, 4, 22), 1);   // 2026-04-24 (skips Apr 23)
+tr2026.nextHoliday(from: DateTime(2026, 4, 1));     // PublicHoliday(2026-04-23: ...)
+
+// Official country weekends are applied automatically (SA uses Fri–Sat)
+DateTime(2026, 1, 4).isBusinessDay(country: 'SA');  // true (Sunday is a workday in SA)</code></pre>
+        </div>
+      </section>
+
+      <!-- ==================== 7. Streams & Flutter Widgets ==================== -->
+      <section id="widgets" class="doc-section">
+        <h2 class="h2">Reactive Streams &amp; Flutter Widgets</h2>
+        <p class="section-intro">
+          Use <code>FlutterDateDifferenceScope</code> to configure defaults once in your widget tree, adaptive live widgets for auto-updating UI, or cold streams for BLoC / Riverpod.
+        </p>
+
+        <div class="code-block">
+          <div class="code-block__head">
+            <span class="mono">widgets_and_streams.dart</span>
+            <button class="copy-btn" type="button" data-copy-target="codeWidgets">Copy</button>
+          </div>
+          <pre><code id="codeWidgets" data-lang="dart">// App-wide widget scope (optional — falls back to MaterialApp.locale)
+FlutterDateDifferenceScope(
+  language: 'tr',
+  country: 'TR',
+  options: DateDifferenceFormatOptions.social,
+  child: MyApp(),
+);
+
+// Inside any descendant build():
+final dd = FlutterDateDifference.of(context);
+Text(dd.elapsed(post.createdAt));
+
+// Auto-ticking widgets (adaptive battery-friendly refresh interval)
+DateDifferenceText.elapsed(post.createdAt);
+
+DateDifferenceText.remaining(
+  offerEndsAt,
+  options: DateDifferenceFormatOptions.digitalCountdown,
+  onComplete: () =&gt; debugPrint('Expired'),
+);
+
+DateDifferenceBuilder(
+  target: offerEndsAt,
+  mode: DateDifferenceMode.remaining,
+  options: DateDifferenceFormatOptions.countdown,
+  builder: (context, diff, formatted) =&gt; Text(formatted),
+);
+
+// Reactive Stream for BLoC / Riverpod (auto-closes when countdown finishes)
+final Stream&lt;String&gt; countdown = dd.watch(
+  offerEndsAt,
+  mode: DateDifferenceMode.remaining,
+  options: DateDifferenceFormatOptions.digitalCountdown,
+);</code></pre>
+        </div>
+      </section>
+
+      <!-- ==================== 8. Customization ==================== -->
+      <section id="customization" class="doc-section">
+        <h2 class="h2">Customization &amp; Localized Numerals</h2>
+        <p class="section-intro">
+          Override unit labels per instance, register new locales globally, or toggle localized numeral scripts (<code>٠-٩</code>, <code>۰-۹</code>, <code>०-९</code>, <code>০-৯</code>).
+        </p>
+
+        <div class="code-block">
+          <div class="code-block__head">
+            <span class="mono">customization.dart</span>
+            <button class="copy-btn" type="button" data-copy-target="codeCustom">Copy</button>
+          </div>
+          <pre><code id="codeCustom" data-lang="dart">// Override words on a single isolated instance
+final dd = FlutterDateDifference(language: 'en');
+dd.setTexts(now: 'Right now', remainingTemplate: '{value} to go');
+
+// Register a custom locale globally
+final base = FlutterDateDifference.resolveLocale('en');
+FlutterDateDifference.registerLocale(
+  base.copyWith(code: 'en_custom', name: 'Custom English', remainingTemplate: '{value} remaining'),
+);
+
+// Control localized numeral scripts (Arabic defaults to Eastern Arabic digits)
+final ar = FlutterDateDifference(language: 'ar');
+ar.calculate(DateTime(2025, 1, 1), DateTime(2025, 1, 4)); // "٣ أيام"
+ar.calculate(
+  DateTime(2025, 1, 1),
+  DateTime(2025, 1, 4),
+  options: const DateDifferenceFormatOptions(useLocalizedDigits: false),
+); // "3 أيام"</code></pre>
+        </div>
+      </section>
+
+      <!-- ==================== 9. Reference: 52 Languages ==================== -->
+      <section id="languages" class="doc-section">
+        <h2 class="h2">Supported Languages (52)</h2>
+        <p class="section-intro">
+          BCP-47 tags and regional aliases (<code>en-US</code>, <code>tr_TR</code>, <code>zh-TW</code>, <code>nb-NO</code>, <code>tl-PH</code>, <code>iw</code>) resolve automatically. Click any row to load it in the playground.
+        </p>
+
+        <div class="controls-bar">
+          <div class="search-box">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+            </svg>
+            <input id="langSearch" type="search" class="input" placeholder="Filter by code, name, native name (e.g. tr, ar, zh-TW)..." autocomplete="off" />
+          </div>
+
+          <div class="preset-row" id="langScenarioPills">
+            <button type="button" class="pill-btn active" data-lang-scenario="diff">Difference</button>
+            <button type="button" class="pill-btn" data-lang-scenario="elapsed2d">2 days ago</button>
+            <button type="button" class="pill-btn" data-lang-scenario="remaining1d">1 day left</button>
+            <button type="button" class="pill-btn" data-lang-scenario="future3h">in 3 hours</button>
+            <button type="button" class="pill-btn" data-lang-scenario="calDays">Calendar day</button>
+          </div>
+        </div>
+
+        <div class="controls-bar" style="margin-bottom:10px;">
+          <div class="preset-row" id="langGroupPills">
+            <button type="button" class="pill-btn active" data-lang-group="all">All (52)</button>
+            <button type="button" class="pill-btn" data-lang-group="European">European (15)</button>
+            <button type="button" class="pill-btn" data-lang-group="Slavic & Baltic">Slavic &amp; Baltic (14)</button>
+            <button type="button" class="pill-btn" data-lang-group="Turkic & Middle East">Turkic &amp; ME (8)</button>
+            <button type="button" class="pill-btn" data-lang-group="Asian & African">Asian &amp; African (15)</button>
+            <button type="button" class="pill-btn" data-lang-group="rtl">RTL (4)</button>
+            <button type="button" class="pill-btn" data-lang-group="numerals">Localized Digits (5)</button>
+          </div>
+          <span id="langCount" class="mono" style="font-size:0.78rem; color:var(--text-subtle);">52 / 52</span>
+        </div>
+
+        <div class="table-wrap">
+          <table class="doc-table doc-table--interactive">
+            <thead>
+              <tr>
+                <th>Code</th>
+                <th>Language</th>
+                <th>Native</th>
+                <th>Live Preview</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody id="langTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ==================== 10. Reference: 38 Holiday Calendars ==================== -->
+      <section id="holidays" class="doc-section">
+        <h2 class="h2">Country Holiday Calendars (38)</h2>
+        <p class="section-intro">
+          Test working days between two dates or inspect any country's resolved statutory holiday schedule. Click any country row to inspect its dates and Dart usage.
+        </p>
+
+        <!-- Compact Business Days Tester -->
+        <div class="bday-bar">
+          <div class="bday-bar__inputs">
+            <div class="field">
+              <label class="field__label" for="bdCountry">Country</label>
+              <select id="bdCountry" class="select"></select>
+            </div>
+            <div class="field">
+              <label class="field__label" for="bdStart">Start</label>
+              <input id="bdStart" type="date" class="input" value="2026-04-01" />
+            </div>
+            <div class="field">
+              <label class="field__label" for="bdEnd">End</label>
+              <input id="bdEnd" type="date" class="input" value="2026-05-31" />
+            </div>
+            <label class="check-label" style="height:36px;">
+              <input id="bdInclusive" type="checkbox" checked /> inclusive
+            </label>
+          </div>
+          <div class="bday-bar__summary tabular">
+            <span>Working days: <strong id="bdWorkdays">—</strong></span>
+            <span>Holidays in range: <strong id="bdHolCount">—</strong></span>
+            <span>Weekend: <strong id="bdWeekend">—</strong></span>
+            <span>Next holiday: <strong id="bdNext">—</strong></span>
+          </div>
+          <div id="bdRangeList" class="bday-bar__holidays"></div>
+        </div>
+
+        <div class="controls-bar">
+          <div class="search-box">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+            </svg>
+            <input id="holidaySearch" type="search" class="input" placeholder="Filter by country name or ISO code (e.g. TR, UK, JP, SA)..." autocomplete="off" />
+          </div>
+
+          <div class="preset-row" id="holidayYearPills">
+            <button type="button" class="pill-btn" data-h-year="2025">2025</button>
+            <button type="button" class="pill-btn active" data-h-year="2026">2026</button>
+            <button type="button" class="pill-btn" data-h-year="2027">2027</button>
+            <button type="button" class="pill-btn" data-h-year="2028">2028</button>
+          </div>
+        </div>
+
+        <div class="controls-bar" style="margin-bottom:10px;">
+          <div class="preset-row" id="holidayRegionPills">
+            <button type="button" class="pill-btn active" data-h-region="all">All (38)</button>
+            <button type="button" class="pill-btn" data-h-region="Europe">Europe &amp; Caucasus (23)</button>
+            <button type="button" class="pill-btn" data-h-region="Americas">Americas (4)</button>
+            <button type="button" class="pill-btn" data-h-region="Asia-Pacific">Asia-Pacific (7)</button>
+            <button type="button" class="pill-btn" data-h-region="MENA & Africa">MENA &amp; Africa (4)</button>
+            <button type="button" class="pill-btn" data-h-region="frisat">Fri–Sat (2)</button>
+            <button type="button" class="pill-btn" data-h-region="lunar">+Lunar/Var (10)</button>
+          </div>
+          <span id="holidayCount" class="mono" style="font-size:0.78rem; color:var(--text-subtle);">38 / 38</span>
+        </div>
+
+        <!-- Inline Selected Country Holiday Schedule -->
+        <div id="countryDetail" class="country-detail" style="display:none;">
+          <div class="country-detail__head">
+            <div>
+              <strong id="detailTitle" style="font-size:1.02rem;">Turkey (TR)</strong>
+              <span id="detailSub" style="margin-left:8px; font-size:0.84rem; color:var(--text-muted);"></span>
+            </div>
+            <button id="detailCloseBtn" class="btn btn--sm" type="button">Close</button>
+          </div>
+          <div id="detailLunarNote" class="callout" style="display:none;"></div>
+          <div class="table-wrap" style="margin-top:8px;">
+            <table class="doc-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Day</th>
+                  <th>Local Name</th>
+                  <th>English Name</th>
+                  <th>Rule</th>
+                </tr>
+              </thead>
+              <tbody id="detailRows"></tbody>
+            </table>
+          </div>
+          <div class="code-block" style="margin-bottom:0;">
+            <div class="code-block__head">
+              <span class="mono">dart</span>
+              <button id="detailCopyBtn" class="copy-btn" type="button">Copy</button>
+            </div>
+            <pre><code id="detailCode"></code></pre>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="doc-table doc-table--interactive">
+            <thead>
+              <tr>
+                <th>ISO</th>
+                <th>Country</th>
+                <th>Region</th>
+                <th>Weekend</th>
+                <th id="holYearColHead">Holidays (2026)</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody id="holidayTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <footer class="doc-footer">
+        <span><code>flutter_date_difference</code> v2.0.0 · BSD-2-Clause License</span>
+        <div class="doc-footer__links">
+          <a href="https://pub.dev/packages/flutter_date_difference" target="_blank" rel="noopener noreferrer">pub.dev</a>
+          <a href="https://github.com/erbasaran/flutter_date_difference" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://github.com/erbasaran/flutter_date_difference/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">Changelog</a>
+          <a href="https://github.com/erbasaran/flutter_date_difference/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- ==================== Quick Jump Command Palette (Ctrl+K) ==================== -->
+  <div id="cmdBackdrop" class="cmd-backdrop" role="dialog" aria-modal="true" aria-label="Quick search">
+    <div class="cmd-dialog">
+      <div class="cmd-dialog__head">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--text-subtle)" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+        </svg>
+        <input id="cmdInput" class="cmd-dialog__input" type="search" placeholder="Jump to API, preset, language (e.g. tr, ar), or country (e.g. TR, JP)..." autocomplete="off" />
+        <span class="kbd">ESC</span>
+      </div>
+      <div id="cmdList" class="cmd-dialog__list"></div>
+      <div class="cmd-dialog__foot">
+        <span>↑↓ navigate · Enter open</span>
+        <span id="cmdMeta">APIs · 52 locales · 38 countries</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
